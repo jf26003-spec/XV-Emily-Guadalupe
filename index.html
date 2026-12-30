@@ -99,7 +99,7 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
 .env-letter .script{font-size:1.9rem;color:var(--forest);line-height:1.25}
 .envelope.open .env-letter{transform:translateY(-112px);z-index:6}
 .env-front{position:absolute;inset:0;z-index:4;pointer-events:none}
-.env-flap{position:absolute;top:0;left:0;width:100%;height:128px;transform-origin:top center;transition:transform .7s ease-in-out;z-index:5;pointer-events:none}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:145px;transform-origin:top center;transition:transform .7s ease-in-out;z-index:5;pointer-events:none}
 .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
 .env-seal{position:absolute;left:50%;top:104px;transform:translate(-50%,-50%);z-index:7;width:68px;height:68px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#f9e59e,#d4af37 55%,#9e781c);box-shadow:0 8px 18px rgba(15,42,27,.4),inset 0 0 0 4px rgba(255,245,200,.45);color:#1b4d32;font-family:"Great Vibes",cursive;font-size:2.3rem;line-height:1;cursor:pointer;transition:.4s}
 .envelope.open .env-seal{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.6)}
@@ -145,9 +145,9 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
         <use href="#leaf1" transform="translate(88,504) rotate(-18)"/><use href="#flower1" transform="translate(76,494) scale(0.85)"/><use href="#leaf1" transform="translate(62,474) rotate(-68)"/>
         <use href="#leaf1" transform="translate(332,504) rotate(-162)"/><use href="#flower1" transform="translate(344,494) scale(0.85)"/><use href="#leaf1" transform="translate(358,474) rotate(-112)"/>
         <g transform="translate(210,115)"><path d="M0,-9 L3,-3 L9,0 L3,3 L0,9 L-3,3 L-9,0 L-3,-3 Z" fill="url(#gold1)"/><path d="M-16,0 Q-28,-8 -38,0 Q-28,6 -16,0 Z" fill="url(#gold1)" opacity="0.85"/><path d="M16,0 Q28,-8 38,0 Q28,6 16,0 Z" fill="url(#gold1)" opacity="0.85"/><circle cx="-46" cy="0" r="1.8" fill="#f7e29c"/><circle cx="46" cy="0" r="1.8" fill="#f7e29c"/></g>
-        <ellipse cx="210" cy="275" rx="115" ry="75" fill="#3a855b" opacity="0.25"/>
-        <text x="210" y="255" text-anchor="middle" fill="url(#gold1)" font-family="'Great Vibes',cursive" font-size="64">Érase</text>
-        <text x="210" y="325" text-anchor="middle" fill="url(#gold1)" font-family="'Great Vibes',cursive" font-size="64">Una Vez</text>
+       <ellipse cx="210" cy="285" rx="148" ry="98" fill="#3a855b" opacity="0.25"/>
+        <text x="210" y="255" text-anchor="middle" fill="url(#gold1)" font-family="'Great Vibes',cursive" font-size="56">Érase</text>
+        <text x="210" y="325" text-anchor="middle" fill="url(#gold1)" font-family="'Great Vibes',cursive" font-size="56">Una Vez</text>
         <g transform="translate(210,405)"><line x1="-55" y1="0" x2="-14" y2="0" stroke="url(#gold1)" stroke-width="0.9" opacity="0.7"/><path d="M0,-8 L2.5,-2.5 L8,0 L2.5,2.5 L0,8 L-2.5,2.5 L-8,0 L-2.5,-2.5 Z" fill="url(#gold1)"/><line x1="14" y1="0" x2="55" y2="0" stroke="url(#gold1)" stroke-width="0.9" opacity="0.7"/></g>
         <g fill="#f7e29c"><path class="book-sparkle" d="M115,175 L117,181 L123,183 L117,185 L115,191 L113,185 L107,183 L113,181 Z"/><path class="book-sparkle" d="M305,190 L307,195 L312,197 L307,199 L305,204 L303,199 L298,197 L303,195 Z"/><path class="book-sparkle" d="M125,355 L127,360 L132,362 L127,364 L125,369 L123,364 L118,362 L123,360 Z"/><path class="book-sparkle" d="M298,345 L300,351 L306,353 L300,355 L298,361 L296,355 L290,353 L296,351 Z"/></g>
       </svg>
@@ -303,8 +303,8 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
               <linearGradient id="envGold" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#d4af37"/><stop offset="50%" stop-color="#f5df96"/><stop offset="100%" stop-color="#b88e24"/></linearGradient>
               <g id="envBlossom"><circle cx="0" cy="-4.5" r="3" fill="#ffffff"/><circle cx="4.3" cy="-1.4" r="3" fill="#ffffff"/><circle cx="2.6" cy="3.6" r="3" fill="#ffffff"/><circle cx="-2.6" cy="3.6" r="3" fill="#ffffff"/><circle cx="-4.3" cy="-1.4" r="3" fill="#ffffff"/><circle cx="0" cy="0" r="2" fill="#e5c158"/></g>
             </defs>
-            <path d="M0,72 L170,145 L340,72 L340,213 Q340,225 328,225 L12,225 Q0,225 0,213 Z" fill="url(#envBody)"/>
-            <path d="M0,72 L170,145 L340,72" fill="none" stroke="url(#envGold)" stroke-width="1.8"/>
+<path d="M0,0 L170,145 L340,0 L340,213 Q340,225 328,225 L12,225 Q0,225 0,213 Z" fill="url(#envBody)"/>
+<path d="M0,0 L170,145 L340,0" fill="none" stroke="url(#envGold)" stroke-width="1.8"/>
             <use href="#envBlossom" transform="translate(105,160) scale(1.15)"/>
             <use href="#envBlossom" transform="translate(145,198) scale(1.2)"/>
             <use href="#envBlossom" transform="translate(60,198) scale(0.95)"/>
@@ -360,9 +360,9 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
       <use href="#leaf2" transform="translate(88,504) rotate(-18)"/><use href="#flower2" transform="translate(76,494) scale(0.85)"/><use href="#leaf2" transform="translate(62,474) rotate(-68)"/>
       <use href="#leaf2" transform="translate(332,504) rotate(-162)"/><use href="#flower2" transform="translate(344,494) scale(0.85)"/><use href="#leaf2" transform="translate(358,474) rotate(-112)"/>
       <g transform="translate(210,115)"><path d="M0,-9 L3,-3 L9,0 L3,3 L0,9 L-3,3 L-9,0 L-3,-3 Z" fill="url(#gold2)"/><path d="M-16,0 Q-28,-8 -38,0 Q-28,6 -16,0 Z" fill="url(#gold2)" opacity="0.85"/><path d="M16,0 Q28,-8 38,0 Q28,6 16,0 Z" fill="url(#gold2)" opacity="0.85"/><circle cx="-46" cy="0" r="1.8" fill="#f7e29c"/><circle cx="46" cy="0" r="1.8" fill="#f7e29c"/></g>
-      <ellipse cx="210" cy="275" rx="115" ry="75" fill="#3a855b" opacity="0.25"/>
-      <text x="210" y="255" text-anchor="middle" fill="url(#gold2)" font-family="'Great Vibes',cursive" font-size="64">Los</text>
-      <text x="210" y="325" text-anchor="middle" fill="url(#gold2)" font-family="'Great Vibes',cursive" font-size="64">Esperamos</text>
+   <ellipse cx="210" cy="285" rx="148" ry="98" fill="#3a855b" opacity="0.25"/>
+      <text x="210" y="255" text-anchor="middle" fill="url(#gold2)" font-family="'Great Vibes',cursive" font-size="56">Los</text>
+      <text x="210" y="325" text-anchor="middle" fill="url(#gold2)" font-family="'Great Vibes',cursive" font-size="56">Esperamos</text>
       <g transform="translate(210,405)"><line x1="-55" y1="0" x2="-14" y2="0" stroke="url(#gold2)" stroke-width="0.9" opacity="0.7"/><path d="M0,-8 L2.5,-2.5 L8,0 L2.5,2.5 L0,8 L-2.5,2.5 L-8,0 L-2.5,-2.5 Z" fill="url(#gold2)"/><line x1="14" y1="0" x2="55" y2="0" stroke="url(#gold2)" stroke-width="0.9" opacity="0.7"/></g>
       <g fill="#f7e29c"><path class="book-sparkle" d="M115,175 L117,181 L123,183 L117,185 L115,191 L113,185 L107,183 L113,181 Z"/><path class="book-sparkle" d="M305,190 L307,195 L312,197 L307,199 L305,204 L303,199 L298,197 L303,195 Z"/><path class="book-sparkle" d="M125,355 L127,360 L132,362 L127,364 L125,369 L123,364 L118,362 L123,360 Z"/><path class="book-sparkle" d="M298,345 L300,351 L306,353 L300,355 L298,361 L296,355 L290,353 L296,351 Z"/></g>
     </svg>
