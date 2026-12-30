@@ -119,6 +119,24 @@ section{position:relative;min-height:100svh;overflow:hidden}
 .footer-note{font-size:.75rem;letter-spacing:2px;color:var(--forest);text-align:center;font-family:Georgia,serif}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* BLOQUEO HASTA ABRIR */
+body:not(.opened) section:not(#inicio){display:none}
+/* CASTILLO BONITO */
+.castle{width:250px;height:270px}
+.tower-side{position:absolute;bottom:0;width:52px;height:150px;background:linear-gradient(90deg,#b9bda9,#fff4d8,#b2b59d);border:2px solid #d2c69b}
+.tower-side::before{content:"";position:absolute;top:-46px;left:-3px;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:46px solid #678b76}
+.tower-left{left:0}.tower-right{right:0}
+.flag{position:absolute;top:-78px;left:50%;color:var(--gold);font-size:22px}
+.win{position:absolute;width:14px;height:24px;border-radius:12px 12px 0 0;background:#567e76;border:2px solid #e6c87a;box-shadow:0 0 12px #e6c87a}
+.bush{position:absolute;bottom:12%;font-size:30px;color:var(--forest);letter-spacing:2px;text-shadow:0 0 8px #fff}
+.flower-row{position:absolute;bottom:4%;width:100%;text-align:center;font-size:22px;letter-spacing:10px;color:#fff;text-shadow:0 0 8px #fff}
+.vine-side{position:absolute;top:0;font-size:24px;color:var(--forest);writing-mode:vertical-rl;letter-spacing:6px;opacity:.85}
+/* FINAL SIN CORTE */
+#final{padding:90px 20px;min-height:auto}
+.final-book{width:min(78vw,310px);height:auto;aspect-ratio:3/4;margin:0 auto}
+.final-book.visible{animation:closeBook 1.8s ease both;transform-origin:left center}
+@keyframes closeBook{0%{transform:perspective(900px) rotateY(-55deg) scale(.94);opacity:.4}100%{transform:perspective(900px) rotateY(0) scale(1);opacity:1}}
 </style>
 </head>
 <body>
@@ -142,7 +160,17 @@ section{position:relative;min-height:100svh;overflow:hidden}
 <section id="castillo">
   <div class="castle-scene">
     <div class="arch-flowers">✿ ❀ ✿ ❀ ✿</div>
-    <div class="castle"><div class="castle-main"><div class="castle-window"></div></div><div class="castle-tower"></div></div>
+  <div class="vine-side" style="left:8px">❧ ✿ ❧ ✿ ❧</div>
+<div class="vine-side" style="right:8px">❧ ✿ ❧ ✿ ❧</div>
+<div class="castle">
+  <div class="tower-side tower-left"><div class="win" style="top:35px;left:17px"></div><div class="win" style="top:85px;left:17px"></div></div>
+  <div class="tower-side tower-right"><div class="win" style="top:35px;left:17px"></div><div class="win" style="top:85px;left:17px"></div></div>
+  <div class="castle-main" style="left:65px"><div class="castle-window"></div><div class="win" style="top:28px;left:18px"></div><div class="win" style="top:28px;right:18px"></div></div>
+  <div class="castle-tower" style="left:93px"><span class="flag">⚑</span><div class="win" style="top:30px;left:23px"></div></div>
+</div>
+<div class="bush" style="left:4%">✿ ❧ ✿</div>
+<div class="bush" style="right:4%">✿ ❧ ✿</div>
+<div class="flower-row">✿ ❀ ✿ ❀ ✿ ❀ ✿</div>
     <div class="path"></div>
     <div class="vine" style="left:5%">❧ ✿ ❧</div>
     <div class="vine" style="right:5%">❧ ✿ ❧</div>
@@ -295,7 +323,7 @@ openButton.addEventListener("click",function(){
   music.play().then(()=>{musicButton.style.display="block";musicButton.textContent="♫ Pausar música";})
   .catch(()=>{musicButton.style.display="block";musicButton.textContent="♫ Reproducir música";});
   setTimeout(()=>{
-    document.body.classList.remove("locked");
+    document.body.classList.add("opened");
     document.getElementById("castillo").scrollIntoView({behavior:"smooth"});
   },2000);
 });
