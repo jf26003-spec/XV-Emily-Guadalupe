@@ -63,11 +63,14 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
 #nombre{display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 20px}
 .flower-corners{position:absolute;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;font-size:34px;color:var(--sage);opacity:.8}
 .flower-bottom{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;font-size:34px;color:var(--sage);opacity:.8}
-.name-content{z-index:2;width:min(92vw,520px);padding:60px 25px;background:#fffdf488;border:1px solid #e6c87a88}
-.name-content h2{color:var(--forest);font-size:2.6rem;margin:0 0 5px}
-.emily-name{font-size:clamp(4.5rem,18vw,7rem);margin:0;color:var(--gold);text-shadow:2px 2px #fff,0 0 15px #c9a22766;line-height:1.1}
-.guadalupe-name{font-size:clamp(2.2rem,9vw,3.4rem);color:var(--forest);margin:0}
-.mini-photo{position:absolute;width:122px;height:170px;border-radius:50%;padding:6px;background:linear-gradient(145deg,#f7e29c,#c9a227,#f3d884);box-shadow:0 10px 22px rgba(24,52,36,.25);z-index:5}
+.name-content{z-index:2;width:min(92vw,520px);min-height:560px;display:flex;flex-direction:column;justify-content:center;padding:60px 20px;background:#fffdf488;border:1px solid #e6c87a88}
+.name-content .ornament{position:relative;left:-52px}
+.name-content h2{color:var(--forest);font-size:2.1rem;margin:0 0 5px;position:relative;left:-52px}
+.emily-name{font-size:4.4rem;margin:0;color:var(--gold);text-shadow:2px 2px #fff,0 0 15px #c9a22766;line-height:1.1;position:relative;left:-42px}
+.guadalupe-name{font-size:2.7rem;color:var(--forest);margin:0;position:relative;left:48px}
+.name-content .gold{position:relative;left:48px}
+.name-content .small-label{position:relative;left:48px}
+.mini-photo{position:absolute;width:110px;height:154px;border-radius:50%;padding:6px;background:linear-gradient(145deg,#f7e29c,#c9a227,#f3d884);box-shadow:0 10px 22px rgba(24,52,36,.25);z-index:5}
 .mini-top{top:20px;right:20px;transform:rotate(4deg)}
 .mini-bottom{bottom:20px;left:20px;transform:rotate(-4deg)}
 .mini-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;border:2px solid #fff8e7;display:block}
