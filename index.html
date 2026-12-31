@@ -123,23 +123,18 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .open-button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .haptic-switch{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.book.shake{animation:shake .9s ease}
-@keyframes shake{10%,30%,50%{transform:translateX(-13px) rotate(-2.5deg)}20%,40%,60%{transform:translateX(13px) rotate(2.5deg)}75%{transform:scale(1.07)}}
-.magic-flash{position:fixed;inset:0;z-index:90;pointer-events:none;background:radial-gradient(circle,#fffbe6 0%,#e6c87acc 35%,transparent 70%);animation:flash 1.1s ease-out forwards}
-@keyframes flash{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
 .env-tap{position:absolute;inset:0;z-index:8;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .aura{position:relative;margin:16px 3px;animation:glow 3.6s ease-in-out infinite}
 .aura::before,.aura::after{content:"";position:absolute;inset:0;border:2px solid var(--gold);border-radius:40px;pointer-events:none;opacity:0;animation:wave 3.6s ease-out infinite}
 .aura::after{animation-delay:1.8s}
 @keyframes wave{0%{inset:0;opacity:0}15%{opacity:1}100%{inset:-16px;opacity:0}}
 @keyframes glow{0%,100%{box-shadow:0 0 8px #e6c87a88}50%{box-shadow:0 0 24px 8px #c9a227aa}}
-.tour-button{position:fixed;z-index:100;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;background:#1f4d3ae6;color:#fff;border:1px solid var(--light-gold);border-radius:30px;padding:11px 18px;font-size:.75rem;cursor:pointer;display:none}
+body.opened{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
 <audio id="backgroundMusic" loop preload="auto"><source src="cancion.mp3.mpeg" type="audio/mpeg"></audio>
 <button class="music-control" id="musicButton" onclick="toggleMusic()">♫ Pausar música</button>
-<button class="tour-button" id="tourButton">❚❚ Pausar recorrido</button>
 <div id="particles"></div>
 
 <section id="inicio">
@@ -446,7 +441,6 @@ openButton.addEventListener("click",function(){
   invitationStarted=true;
   if(navigator.vibrate)navigator.vibrate([200,80,200,80,450]);
   bookCover.classList.add("open");
-  document.querySelector(".book").classList.add("shake");
   magicEffect();
   openButton.style.opacity="0";
   openButton.style.pointerEvents="none";
@@ -463,10 +457,6 @@ openButton.addEventListener("keydown",function(e){
   if(e.key==="Enter"||e.key===" "){e.preventDefault();openButton.click();}
 });
 function magicEffect(){
-  const flash=document.createElement("div");
-  flash.className="magic-flash";
-  document.body.appendChild(flash);
-  setTimeout(()=>flash.remove(),1200);
   const Ctx=window.AudioContext||window.webkitAudioContext;
   if(!Ctx)return;
   const ctx=new Ctx();
@@ -481,33 +471,47 @@ function magicEffect(){
   });
 }
 const TOUR_SPEED=55; // píxeles por segundo: subilo para ir más rápido
-const tourButton=document.getElementById("tourButton");
-let tourFrame=null,tourY=0,tourLast=null;
+let tourFrame=null,tourTimer=null,tourY=0,tourLast=null,tourActive=false,holding=false;
 function atBottom(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;}
 function tourStep(now){
   if(tourLast!==null)tourY+=TOUR_SPEED*Math.min(now-tourLast,100)/1000;
   tourLast=now;
   window.scrollTo({top:tourY,behavior:"instant"});
-  if(atBottom()){stopTour();tourButton.style.display="none";return;}
-  tourFrame=requestAnimationFrame(tourStep);
+  tourFrame=atBottom()?null:requestAnimationFrame(tourStep);
 }
-function startTour(){
-  if(tourFrame!==null||atBottom())return;
+function runTour(){
+  if(!tourActive||holding||tourFrame!==null||atBottom())return;
   tourY=window.scrollY;tourLast=null;
-  tourButton.style.display="block";
-  tourButton.textContent="❚❚ Pausar recorrido";
   tourFrame=requestAnimationFrame(tourStep);
 }
-function stopTour(){
-  if(tourFrame===null)return;
-  cancelAnimationFrame(tourFrame);tourFrame=null;
-  tourButton.textContent="▶ Continuar recorrido";
+function startTour(){tourActive=true;runTour();}
+function haltTour(){
+  clearTimeout(tourTimer);
+  if(tourFrame!==null)cancelAnimationFrame(tourFrame);
+  tourFrame=null;
 }
-tourButton.addEventListener("click",function(){tourFrame===null?startTour():stopTour();});
-["touchstart","mousedown","wheel","keydown"].forEach(type=>window.addEventListener(type,function(e){
-  if(e.target===tourButton||e.target===musicButton)return;
-  stopTour();
-},{passive:true}));
+// espera a que la pantalla deje de moverse antes de seguir
+function resumeTour(delay){
+  clearTimeout(tourTimer);
+  const before=window.scrollY;
+  tourTimer=setTimeout(()=>{
+    if(Math.abs(window.scrollY-before)>2)resumeTour(300);else runTour();
+  },delay);
+}
+function press(e){
+  if(e.target===musicButton)return;
+  holding=true;haltTour();
+}
+function release(e){
+  if(!holding||(e.touches&&e.touches.length))return;
+  holding=false;
+  const onEnvelope=e.target.closest&&e.target.closest("#envelope");
+  resumeTour(onEnvelope?4000:400);
+}
+window.addEventListener("touchstart",press,{passive:true});
+window.addEventListener("mousedown",press);
+["touchend","touchcancel","mouseup"].forEach(t=>window.addEventListener(t,release,{passive:true}));
+window.addEventListener("wheel",()=>{haltTour();resumeTour(800);},{passive:true});
 function toggleMusic(){
   if(music.paused){
     music.play().then(()=>musicButton.textContent="♫ Pausar música")
