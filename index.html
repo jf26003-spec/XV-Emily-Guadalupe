@@ -133,11 +133,13 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
 .aura::after{animation-delay:1.8s}
 @keyframes wave{0%{inset:0;opacity:0}15%{opacity:1}100%{inset:-16px;opacity:0}}
 @keyframes glow{0%,100%{box-shadow:0 0 8px #e6c87a88}50%{box-shadow:0 0 24px 8px #c9a227aa}}
+.tour-button{position:fixed;z-index:100;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;background:#1f4d3ae6;color:#fff;border:1px solid var(--light-gold);border-radius:30px;padding:11px 18px;font-size:.75rem;cursor:pointer;display:none}
 </style>
 </head>
 <body>
 <audio id="backgroundMusic" loop preload="auto"><source src="cancion.mp3.mpeg" type="audio/mpeg"></audio>
 <button class="music-control" id="musicButton" onclick="toggleMusic()">♫ Pausar música</button>
+<button class="tour-button" id="tourButton">❚❚ Pausar recorrido</button>
 <div id="particles"></div>
 
 <section id="inicio">
@@ -454,6 +456,7 @@ openButton.addEventListener("click",function(){
   setTimeout(()=>{
     document.body.classList.add("opened");
     document.getElementById("castillo").scrollIntoView({behavior:"smooth"});
+    setTimeout(startTour,3000);
   },2000);
 });
 openButton.addEventListener("keydown",function(e){
@@ -477,6 +480,34 @@ function magicEffect(){
     osc.start(t);osc.stop(t+0.85);
   });
 }
+const TOUR_SPEED=55; // píxeles por segundo: subilo para ir más rápido
+const tourButton=document.getElementById("tourButton");
+let tourFrame=null,tourY=0,tourLast=null;
+function atBottom(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;}
+function tourStep(now){
+  if(tourLast!==null)tourY+=TOUR_SPEED*Math.min(now-tourLast,100)/1000;
+  tourLast=now;
+  window.scrollTo({top:tourY,behavior:"instant"});
+  if(atBottom()){stopTour();tourButton.style.display="none";return;}
+  tourFrame=requestAnimationFrame(tourStep);
+}
+function startTour(){
+  if(tourFrame!==null||atBottom())return;
+  tourY=window.scrollY;tourLast=null;
+  tourButton.style.display="block";
+  tourButton.textContent="❚❚ Pausar recorrido";
+  tourFrame=requestAnimationFrame(tourStep);
+}
+function stopTour(){
+  if(tourFrame===null)return;
+  cancelAnimationFrame(tourFrame);tourFrame=null;
+  tourButton.textContent="▶ Continuar recorrido";
+}
+tourButton.addEventListener("click",function(){tourFrame===null?startTour():stopTour();});
+["touchstart","mousedown","wheel","keydown"].forEach(type=>window.addEventListener(type,function(e){
+  if(e.target===tourButton||e.target===musicButton)return;
+  stopTour();
+},{passive:true}));
 function toggleMusic(){
   if(music.paused){
     music.play().then(()=>musicButton.textContent="♫ Pausar música")
