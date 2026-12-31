@@ -120,6 +120,10 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
 @keyframes closeBook{0%{transform:perspective(900px) rotateY(-55deg) scale(.94);opacity:.4}100%{transform:perspective(900px) rotateY(0) scale(1);opacity:1}}
 .footer-note{font-size:.75rem;letter-spacing:2px;color:var(--forest);text-align:center;font-family:Georgia,serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.open-button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.haptic-switch{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.book.shake{animation:shake .5s ease}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 </style>
 </head>
 <body>
@@ -162,7 +166,10 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
         <g fill="#f7e29c"><path class="book-sparkle" d="M115,175 L117,181 L123,183 L117,185 L115,191 L113,185 L107,183 L113,181 Z"/><path class="book-sparkle" d="M305,190 L307,195 L312,197 L307,199 L305,204 L303,199 L298,197 L303,195 Z"/><path class="book-sparkle" d="M125,355 L127,360 L132,362 L127,364 L125,369 L123,364 L118,362 L123,360 Z"/><path class="book-sparkle" d="M298,345 L300,351 L306,353 L300,355 L298,361 L296,355 L290,353 L296,351 Z"/></g>
       </svg>
     </div>
-    <button class="magic-button open-button" id="openButton">ABRIR INVITACIÓN</button>
+    <label class="magic-button open-button" id="openButton" role="button" tabindex="0">
+      ABRIR INVITACIÓN
+      <input type="checkbox" switch class="haptic-switch" tabindex="-1" aria-hidden="true">
+    </label>
   </div>
 </section>
 
@@ -445,6 +452,7 @@ openButton.addEventListener("click",function(){
   invitationStarted=true;
   if(navigator.vibrate)navigator.vibrate([90,60,90,60,140]);
   bookCover.classList.add("open");
+  document.querySelector(".book").classList.add("shake");
   openButton.style.opacity="0";
   openButton.style.pointerEvents="none";
   music.volume=0.45;
@@ -454,6 +462,9 @@ openButton.addEventListener("click",function(){
     document.body.classList.add("opened");
     document.getElementById("castillo").scrollIntoView({behavior:"smooth"});
   },2000);
+});
+openButton.addEventListener("keydown",function(e){
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();openButton.click();}
 });
 function toggleMusic(){
   if(music.paused){
