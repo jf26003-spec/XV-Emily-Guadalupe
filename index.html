@@ -126,6 +126,12 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
 @keyframes shake{10%,30%,50%{transform:translateX(-13px) rotate(-2.5deg)}20%,40%,60%{transform:translateX(13px) rotate(2.5deg)}75%{transform:scale(1.07)}}
 .magic-flash{position:fixed;inset:0;z-index:90;pointer-events:none;background:radial-gradient(circle,#fffbe6 0%,#e6c87acc 35%,transparent 70%);animation:flash 1.1s ease-out forwards}
 @keyframes flash{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+.env-tap{position:absolute;inset:0;z-index:8;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.aura{position:relative;margin:18px 3px;animation:glow 1.4s ease-in-out infinite}
+.aura::before,.aura::after{content:"";position:absolute;inset:0;border:2px solid var(--gold);border-radius:40px;pointer-events:none;opacity:0;animation:wave 2s ease-out infinite}
+.aura::after{animation-delay:1s}
+@keyframes wave{0%{inset:0;opacity:1}100%{inset:-16px;opacity:0}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px #e6c87a88}50%{box-shadow:0 0 24px 8px #c9a227aa}}
 </style>
 </head>
 <body>
@@ -296,13 +302,13 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
       <h3 class="script">Santa Misa</h3>
       <p>Agradeceremos a Dios por esta hermosa bendición.</p>
       <p><strong>Santuario Nuestra Señora de Guadalupe</strong><br>3:30 p.m.</p>
-      <a class="magic-button action-link" href="https://maps.app.goo.gl/nNmz9isKudNTMo6z5?g_st=ic" target="_blank" rel="noopener">VER UBICACIÓN</a>
+      <a class="magic-button action-link aura" href="https://maps.app.goo.gl/nNmz9isKudNTMo6z5?g_st=ic" target="_blank" rel="noopener">VER UBICACIÓN</a>
     </div>
     <div class="event-section reveal">
       <h3 class="script">Recepción</h3>
       <p><strong>Hacienda Nápoles</strong><br>San Sebastián</p>
       <p><strong>5:30 p.m.</strong></p>
-      <a class="magic-button action-link" href="https://maps.app.goo.gl/JYevtdUMYAgatm3J7?g_st=iw" target="_blank" rel="noopener">VER UBICACIÓN</a>
+      <a class="magic-button action-link aura" href="https://maps.app.goo.gl/JYevtdUMYAgatm3J7?g_st=iw" target="_blank" rel="noopener">VER UBICACIÓN</a>
     </div>
     <div class="event-section reveal">
       <h3 class="script">El color verde será de uso exclusivo para la quinceañera.</h3>
@@ -354,6 +360,7 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
             <use href="#flapVine"/>
             <use href="#flapVine" transform="translate(345,0) scale(-1,1)"/>
           </svg>
+          <label class="env-tap" aria-hidden="true"><input type="checkbox" switch class="haptic-switch" tabindex="-1"></label>
           <button class="env-seal" aria-label="Abrir sobre">
             <svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -378,7 +385,7 @@ section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
       <h3 class="script">Confirmar asistencia</h3>
       <p>Agradecemos confirmar tu asistencia con:</p>
       <p><strong>Nicol Saraí Arias</strong><br>6153-8715</p>
-<a class="magic-button action-link" href="https://wa.me/50361538715?text=Hola%20Nicol%20%F0%9F%8C%BF%E2%9C%A8%20Soy%20%5Bescriba%20su%20nombre%20aqu%C3%AD%5D%20y%20con%20mucha%20alegr%C3%ADa%20confirmo%20la%20asistencia%20de%20%5Bescriba%20el%20n%C3%BAmero%20de%20personas%20aqu%C3%AD%5D%20persona(s)%20a%20los%20XV%20a%C3%B1os%20de%20Emily%20Guadalupe.%0A%0AMuchas%20gracias%20por%20la%20invitaci%C3%B3n%2C%20ser%C3%A1%20un%20honor%20acompa%C3%B1arla%20en%20esta%20historia%20tan%20especial.%20%F0%9F%92%9A" target="_blank" rel="noopener">CONFIRMAR POR WHATSAPP</a>
+<a class="magic-button action-link aura" href="https://wa.me/50361538715?text=Hola%20Nicol%20%F0%9F%8C%BF%E2%9C%A8%20Soy%20%5Bescriba%20su%20nombre%20aqu%C3%AD%5D%20y%20con%20mucha%20alegr%C3%ADa%20confirmo%20la%20asistencia%20de%20%5Bescriba%20el%20n%C3%BAmero%20de%20personas%20aqu%C3%AD%5D%20persona(s)%20a%20los%20XV%20a%C3%B1os%20de%20Emily%20Guadalupe.%0A%0AMuchas%20gracias%20por%20la%20invitaci%C3%B3n%2C%20ser%C3%A1%20un%20honor%20acompa%C3%B1arla%20en%20esta%20historia%20tan%20especial.%20%F0%9F%92%9A" target="_blank" rel="noopener">CONFIRMAR POR WHATSAPP</a>
       <p style="margin-top:20px"><strong>Fecha límite para confirmar:</strong></p>
       <p class="gold" style="font-size:1.3rem">17 de enero de 2027</p>
     </div>
@@ -480,8 +487,10 @@ function toggleMusic(){
 }
 const envelope=document.getElementById("envelope");
 const envHint=document.getElementById("envHint");
-envelope.addEventListener("click",function(){
-  envelope.classList.toggle("open");
+envelope.addEventListener("click",function(e){
+  if(e.target.classList.contains("haptic-switch"))return;
+  const opened=envelope.classList.toggle("open");
+  if(opened&&navigator.vibrate)navigator.vibrate([120,60,220]);
   envHint.innerHTML=envelope.classList.contains("open")?"Tocá el sobre para cerrarlo":'<span class="gold">❧ ✦</span> Tocá la E para abrir el sobre <span class="gold">✦ ❧</span>';
 });
 const observer=new IntersectionObserver(entries=>{
